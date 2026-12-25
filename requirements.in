@@ -1,0 +1,4 @@
+# 运行依赖的范围声明。requirements.txt 由它生成，请勿手动编辑后者：
+# uv pip compile requirements.in --universal --python-version 3.10 --generate-hashes -o requirements.txt
+# OpenTimeLog 运行时依赖
+PySide6>=6.12.1

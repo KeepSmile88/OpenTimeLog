@@ -5,6 +5,7 @@
 用于导入报告并进行可视化分析
 """
 
+import html
 import os
 import sys
 
@@ -413,7 +414,8 @@ class AdminDashboardWidget(QWidget):
             hours = item['minutes'] // 60
             mins = item['minutes'] % 60
             self.bar_chart_view.setToolTip(
-                f"{item['name']}\n时长: {hours}h {mins}m\n任务数: {item['task_count']}")
+                # 名称来自导入的文件，转义后按字面显示，避免被当作 HTML 渲染
+                f"<qt>{html.escape(item['name'])}<br>时长: {hours}h {mins}m<br>任务数: {item['task_count']}</qt>")
         else:
             bar_set.setColor(QColor("#00897B"))  # 恢复原色
             self.bar_chart_view.setToolTip("")

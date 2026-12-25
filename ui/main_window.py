@@ -21,6 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from core.database import DatabaseManager
 from core.config import ConfigManager
+from core.system_utils import SystemUtils
 from ui.widgets.activity_control import ActivityControlWidget
 from ui.widgets.running_activity import RunningActivityWidget
 from ui.widgets.daily_log import DailyLogWidget
@@ -548,6 +549,7 @@ class MainWindow(QMainWindow):
                 if log_id not in current_ids:
                     widget = self.running_widgets.pop(log_id)
                     self.running_layout.removeWidget(widget)
+                    widget.close()  # 触发 closeEvent，恢复番茄钟关闭的系统通知
                     widget.deleteLater()
                     if log_id in self.running_order: self.running_order.remove(log_id)
             
@@ -990,6 +992,9 @@ class MainWindow(QMainWindow):
             except RuntimeError:
                 pass
         
+        # 恢复番茄钟关闭的系统通知（子组件不会自动收到 closeEvent）
+        SystemUtils.restore_dnd()
+
         # 关闭悬浮窗
         if hasattr(self, 'floating_widget') and self.floating_widget:
             try:

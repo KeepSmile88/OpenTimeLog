@@ -3,6 +3,10 @@ __pycache__/
 .idea/
 .pytest_cache/
 data/timelog*.db
+config.json
+*.pfx
+*.p12
+*.key
 smiley.pfx        
 smiley.crt
 build/

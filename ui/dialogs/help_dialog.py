@@ -28,8 +28,9 @@ try:
         def createWindow(self, _type):
             page = CustomWebEnginePage(self)
             def handle_url_changed(url):
-                from PySide6.QtGui import QDesktopServices
-                QDesktopServices.openUrl(url)
+                if url.scheme() in ['http', 'https', 'mailto']:
+                    from PySide6.QtGui import QDesktopServices
+                    QDesktopServices.openUrl(url)
                 page.deleteLater()
             page.urlChanged.connect(handle_url_changed)
             return page

@@ -6,7 +6,7 @@ AppPublisher=KeepSmile88
 AppSupportURL=https://github.com/KeepSmile88/OpenTimeLog
 
 ; 默认安装位置和压缩属性
-DefaultDirName=C:\software\OpenTimeLog
+DefaultDirName={autopf}\OpenTimeLog
 DefaultGroupName=OpenTimeLog
 OutputDir=dist
 OutputBaseFilename=OpenTimeLog-Windows-Setup

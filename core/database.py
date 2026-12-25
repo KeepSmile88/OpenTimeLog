@@ -257,6 +257,11 @@ class DatabaseManager:
     def update_todo(self, todo_id: int, **kwargs):
         """更新待办事项详情"""
         if not kwargs: return
+        # 列名无法参数化，只允许已知字段，防止拼接任意 SQL
+        allowed = {'content', 'is_completed', 'priority', 'due_date', 'activity_id', 'description'}
+        unknown = set(kwargs) - allowed
+        if unknown:
+            raise ValueError(f"不支持的待办字段: {', '.join(sorted(unknown))}")
         with self._lock:
             cursor = self.get_cursor()
             if cursor is None: return None
